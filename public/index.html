@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>Đặt vé trực tuyến</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23e8b951'/><path d='M8 20a4 4 0 0 1 1-8 7 7 0 0 1 13-1 5 5 0 0 1 2 9z' fill='%23141008'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="./style.css">
+<link rel="modulepreload" href="./scene.js">
+<link rel="modulepreload" href="./anh/goc.js">
+</head>
+<body data-screen="scene" data-mode="orbit">
+<svg hidden>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M4 4l16 16M9.5 6a10 10 0 0 1 2.5-.5c6.5 0 10 6.5 10 6.5a18 18 0 0 1-3 3.6M6 8a17 17 0 0 0-4 4s3.5 6.5 10 6.5c1.5 0 2.9-.3 4-.9"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18l-6 2.5zM9 3.5V18M15 6v14.5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.5V7M16 2.5V7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 10 3.7a7 7 0 0 0 10 10.8z"/></symbol>
+  <symbol id="i-dusk" viewBox="0 0 24 24"><path d="M2.5 18h19M6 18a6 6 0 0 1 12 0M12 4v4M4.5 9.5L7 12M19.5 9.5L17 12M7 21.5h10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15.5 6H21v5.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.7s-4 7.8-9 7.8c-1 0-2-.1-2.9-.4L4.5 20.5l1-3.7A7.3 7.3 0 0 1 3 11.2c0-4.3 4-7.7 9-7.7zM8 11.5h.01M12 11.5h.01M16 11.5h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M8 21l3-6-2-3 1-5 4 1 2 3 3 1M11 15l4 2 1 4M10 7L7 9.5 6.5 13"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5zM8 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h4l2 5-2.5 1.8a12 12 0 0 0 5.2 5.2l1.8-2.5 5 2v4c0 1-.8 1.8-1.8 1.8C10.5 20.8 3.2 13.5 3.2 5.3c0-1 .8-1.8 1.8-1.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.2-.8z"/></symbol>
+</svg>
+
+<main id="stage" aria-label="Không gian sân khấu 3D"><div id="labels"></div><div id="spot" class="tip" hidden></div></main>
+<div id="veil"><b class="logo"></b><div class="meter"><i></i></div><p role="status">Đang tải không gian 3D…</p></div>
+
+<header id="top">
+  <button class="logo" data-act="home" aria-label="Về toàn cảnh 3D"></button>
+  <button id="picker" class="pill" data-act="drop" aria-controls="drop" aria-expanded="false"></button>
+  <nav class="seg wide">
+    <button data-go="scene">Khám phá 3D</button><button data-go="shows">Lịch diễn</button><button data-go="about">Giới thiệu</button><button data-go="tickets">Vé của tôi</button>
+  </nav>
+  <div id="lights" class="seg wide" role="group" aria-label="Ánh sáng">
+    <button data-light="night" title="Đêm"><svg><use href="#i-moon"/></svg>Đêm</button><button data-light="dusk" title="Hoàng hôn"><svg><use href="#i-dusk"/></svg>Hoàng hôn</button><button data-light="day" title="Ngày"><svg><use href="#i-sun"/></svg>Ngày</button>
+  </div>
+  <button class="pill wide" id="to-map" data-act="map"></button>
+  <button class="pill wide" data-act="staff" title="Sale / CTV"><svg><use href="#i-chart"/></svg>Sale / CTV</button>
+  <button class="pill gold wide" id="cart" data-act="checkout" hidden></button>
+  <div class="seg narrow" role="group" aria-label="Cách xem"><button data-go="map">2D</button><button data-go="scene">3D</button></div>
+  <button class="round narrow" data-act="next-light" aria-label="Đổi ánh sáng"><svg><use href="#i-dusk"/></svg></button>
+  <button class="round narrow" data-act="menu" aria-label="Mở menu"><svg><use href="#i-menu"/></svg></button>
+</header>
+<section id="drop" class="panel" hidden aria-label="Chọn đêm nhạc">
+  <div class="row"><b id="drop-title"></b><button class="link" data-go="shows">Xem lịch →</button></div>
+  <input id="show-search" type="search" placeholder="Tìm ca sĩ, đêm nhạc, ngày diễn…" aria-label="Tìm đêm nhạc">
+  <div id="show-chips" class="chips"></div>
+  <div id="show-list"></div>
+</section>
+
+<section id="hero">
+  <p></p><h1></h1><time></time>
+  <div class="acts"><button class="pill gold" data-act="sit"><svg><use href="#i-eye"/></svg>Ngồi thử 360°</button><button class="pill" data-act="map"><svg><use href="#i-map"/></svg>Chọn trên sơ đồ 2D</button></div>
+</section>
+<div id="near" hidden><button class="pill" data-act="home"><svg><use href="#i-back"/></svg>Toàn cảnh</button><span class="pill"></span></div>
+<div id="tip" class="tip" hidden></div>
+<ul id="tiers" hidden aria-label="Màu theo hạng vé"></ul>
+<section id="card" class="panel" hidden aria-label="Ghế đang xem"></section>
+<div id="bar" class="panel">
+  <div id="thumbs" role="group" aria-label="Góc nhìn 3D"></div>
+  <div id="tools">
+    <button data-view="Trên cao"><svg><use href="#i-top"/></svg><span>Trên cao</span></button>
+    <button data-act="tour"><svg><use href="#i-play"/></svg><span>Tour</span></button>
+    <button data-act="walk"><svg><use href="#i-walk"/></svg><span>Đi dạo</span></button>
+    <button data-act="by-tier" aria-pressed="false"><svg><use href="#i-layers"/></svg><span>Hạng vé</span></button>
+    <button data-act="compare" aria-label="So sánh góc nhìn hai ghế" title="So sánh góc nhìn hai ghế"><svg><use href="#i-swap"/></svg></button>
+    <button data-act="options" aria-label="Tuỳ chọn 3D" title="Tuỳ chọn 3D" aria-expanded="false" aria-controls="options"><svg><use href="#i-sliders"/></svg></button>
+  </div>
+</div>
+<section id="options" class="panel" hidden aria-label="Tuỳ chọn 3D"></section>
+<div id="hint" class="pill" hidden></div>
+<div id="play" class="panel" hidden></div>
+<div id="pad" hidden aria-label="Cần di chuyển"><i></i></div>
+<button class="pill" id="unzen" data-act="zen"><svg><use href="#i-eye"/></svg>Hiện lại giao diện</button>
+<div id="dock" class="narrow"></div>
+<button id="help" class="gold" data-act="help" aria-label="Hỗ trợ khách hàng"><svg><use href="#i-chat"/></svg></button>
+
+<section id="map" class="panel" aria-label="Sơ đồ ghế 2D">
+  <header><div><h2></h2><time></time></div><p class="muted wide">Nhấn ghế để chọn, nhấn đúp để ngồi thử 360°</p>
+    <div class="seg"><button data-list="">Sơ đồ</button><button data-list="1">Danh sách</button></div>
+    <button class="pill" data-best="2">2 ghế liền</button><button class="pill" data-go="scene"><svg><use href="#i-x"/></svg>Đóng</button></header>
+  <div id="board"><div id="plan" tabindex="0"></div><div id="list" hidden></div>
+    <span id="left" class="pill"></span>
+    <div class="zoom panel"><b></b><button data-zoom="1.35" aria-label="Phóng to sơ đồ"><svg><use href="#i-plus"/></svg></button><button data-zoom="0.74" aria-label="Thu nhỏ sơ đồ"><svg><use href="#i-minus"/></svg></button><button data-zoom="0" aria-label="Xem cả sơ đồ"><svg><use href="#i-reset"/></svg></button></div></div>
+  <aside>
+    <label class="find"><input id="seat-search" type="search" placeholder="Tìm mã ghế, ví dụ A1-10" aria-label="Tìm mã ghế"></label>
+    <h3>Hạng vé và giá niêm yết</h3><div id="prices"></div>
+    <ul id="legend"><li class="sold">Đã đặt</li><li class="held">Đang giữ</li><li class="picked">Đang chọn</li></ul>
+    <div class="row"><h3>Phóng to nhanh theo khu</h3><button class="link" data-zone="" id="all-zones">Về toàn cảnh</button></div><div id="zones"></div>
+    <div class="acts"><button class="pill" data-best="1">1 ghế đẹp</button><button class="pill" data-best="2">2 ghế liền</button><button class="pill" data-act="free" aria-pressed="false">Chỉ ghế trống</button></div>
+  </aside>
+  <footer id="foot"></footer>
+</section>
+
+<section id="page" class="panel" tabindex="-1"></section>
+<section id="menu" class="panel" hidden aria-label="Menu"></section>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
